@@ -7,6 +7,11 @@ export const locationDetails = {
     accessNotes: 'Closed to the public since May 13, 2022. Try the Orange Room in the Main Library instead.',
     checkedAt: '2026-12-08',
   },
+  'altgeld-math-library': {
+    sourceUrl: 'https://www.library.illinois.edu/mtx/',
+    accessNotes: 'Closed to the public during the Altgeld Hall renovation. The collection is in the Main Library stacks (1 East), and library staff, course reserves and unbound journals are at Grainger Engineering Library.',
+    checkedAt: '2026-12-08',
+  },
   'orange-room': {
     sourceUrl: 'https://www.library.illinois.edu/tlas/spaces/',
     accessNotes: 'Rooms 100 and 112 on the first floor of the Main Library. Group study rooms can be reserved through the library.',

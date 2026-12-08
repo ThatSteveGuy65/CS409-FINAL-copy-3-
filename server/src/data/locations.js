@@ -1,8 +1,10 @@
 // Seed study locations around the UIUC campus.
 //
-// Coordinates are approximate building destinations. Original hours and all
-// busyness / baseline scores are prototype estimates, not live measurements.
-// The four new places use official visit information; see docs/location-sources.md.
+// Coordinates are approximate building destinations. Busyness and baseline
+// scores are prototype estimates, not live measurements. The `hours` text is a
+// dated summary checked against official sources on 2026-12-08; the
+// date-specific schedule (schedule-config.json / schedules.json) is the source
+// of truth. See docs/location-sources.md.
 //
 // Scores are 1–5:
 //   noise   1 silent … 5 loud
@@ -34,7 +36,7 @@ export const seedLocations = [
     address: '1301 W Springfield Ave, Urbana',
     lat: 40.1125,
     lng: -88.2269,
-    hours: 'Open 24 hours on most weekdays during the semester',
+    hours: 'Hours vary by date; check the official library page',
     noise: 2, outlets: 4, wifi: 5, seating: 3,
     seating_types: ['tables', 'desks', 'study-rooms'],
     scenery_tags: ['modern', 'natural-light'],
@@ -49,7 +51,7 @@ export const seedLocations = [
     address: '1408 W Gregory Dr, Urbana',
     lat: 40.1047,
     lng: -88.229,
-    hours: 'Mon–Thu 8am–10pm, Fri 8am–6pm, weekends shorter',
+    hours: 'Hours vary by date; check the official library page',
     noise: 1, outlets: 2, wifi: 4, seating: 4,
     seating_types: ['tables', 'desks'],
     scenery_tags: ['historic', 'natural-light'],
@@ -79,7 +81,7 @@ export const seedLocations = [
     address: '1401 W Green St, Urbana',
     lat: 40.1092,
     lng: -88.2272,
-    hours: 'Daily, roughly 6am–midnight',
+    hours: 'Fall 2026 building hours (through Dec 10): daily 7am–11pm',
     noise: 4, outlets: 3, wifi: 4, seating: 3,
     seating_types: ['tables', 'couches', 'booths'],
     scenery_tags: ['historic', 'food-nearby'],
@@ -94,7 +96,7 @@ export const seedLocations = [
     address: '201 N Goodwin Ave, Urbana',
     lat: 40.1138,
     lng: -88.2249,
-    hours: 'Building open to students with i-card access late',
+    hours: 'Fall 2026 building hours (through Dec 10): daily 7am–9:30pm, east and west doors only',
     noise: 3, outlets: 5, wifi: 5, seating: 3,
     seating_types: ['tables', 'couches', 'whiteboards'],
     scenery_tags: ['modern', 'natural-light'],
@@ -109,7 +111,7 @@ export const seedLocations = [
     address: '1405 W Springfield Ave, Urbana',
     lat: 40.1123,
     lng: -88.2284,
-    hours: 'Weekdays 7am–11pm',
+    hours: 'Fall 2026 building hours (through Dec 10): Mon–Thu 7am–11pm, Fri 7am–9pm, Sat 9am–9pm, Sun noon–11pm',
     noise: 3, outlets: 5, wifi: 5, seating: 3,
     seating_types: ['tables', 'booths', 'whiteboards'],
     scenery_tags: ['modern', 'natural-light'],
@@ -124,7 +126,7 @@ export const seedLocations = [
     address: '1101 S Goodwin Ave, Urbana',
     lat: 40.1027,
     lng: -88.2253,
-    hours: 'Weekdays 8am–midnight, shorter weekends',
+    hours: 'Hours vary by date; check the official library page',
     noise: 1, outlets: 3, wifi: 4, seating: 5,
     seating_types: ['tables', 'couches', 'desks'],
     scenery_tags: ['natural-light', 'views', 'cozy'],
@@ -139,7 +141,7 @@ export const seedLocations = [
     address: '515 E Gregory Dr, Champaign',
     lat: 40.1028,
     lng: -88.2305,
-    hours: 'Weekdays 7am–11pm',
+    hours: 'Fall 2026 building hours (through Dec 10): Mon–Thu 6am–midnight, Fri–Sat 6am–8pm, Sun 10am–midnight',
     noise: 4, outlets: 4, wifi: 5, seating: 2,
     seating_types: ['tables', 'booths'],
     scenery_tags: ['modern', 'natural-light', 'food-nearby'],
@@ -165,15 +167,15 @@ export const seedLocations = [
     name: 'Altgeld Hall Mathematics Library',
     category: 'library',
     description:
-      'Small, very quiet library inside historic Altgeld Hall. Feels like a hidden gem.',
+      'The Mathematics Library in historic Altgeld Hall is closed to the public during the Altgeld Hall renovation.',
     address: '1409 W Green St, Urbana',
     lat: 40.1093,
     lng: -88.2283,
-    hours: 'Weekdays 9am–6pm',
+    hours: 'Closed to the public for renovation',
     noise: 1, outlets: 2, wifi: 4, seating: 4,
     seating_types: ['tables', 'desks'],
     scenery_tags: ['historic', 'cozy'],
-    busy_times: busyCurve({ open: 9, close: 18, peakHour: 14, peak: 40 }),
+    busy_times: Array(24).fill(0),
   },
   {
     id: 'ece-building',
@@ -181,10 +183,10 @@ export const seedLocations = [
     category: 'academic',
     description:
       'Modern net-zero building with study nooks on every floor and lots of outlets.',
-    address: '306 N Wright St, Champaign',
+    address: '306 N Wright St, Urbana',
     lat: 40.1149,
     lng: -88.228,
-    hours: 'Weekdays 7am–11pm, i-card access later',
+    hours: 'Fall 2026 building hours (through Dec 10): Mon–Fri 7:30am–10pm, Sat 7:30am–5pm, Sun closed',
     noise: 2, outlets: 5, wifi: 5, seating: 4,
     seating_types: ['tables', 'desks', 'couches'],
     scenery_tags: ['modern', 'natural-light'],
@@ -199,7 +201,7 @@ export const seedLocations = [
     address: '702 S Wright St, Urbana',
     lat: 40.1066,
     lng: -88.2283,
-    hours: 'Weekdays 7am–10pm',
+    hours: 'Fall 2026 building hours (through Dec 10): Mon–Sat 7am–11pm, Sun noon–11pm',
     noise: 3, outlets: 3, wifi: 4, seating: 3,
     seating_types: ['tables', 'benches'],
     scenery_tags: ['historic', 'natural-light'],
@@ -214,7 +216,7 @@ export const seedLocations = [
     address: '201 E Peabody Dr, Champaign',
     lat: 40.1014,
     lng: -88.236,
-    hours: 'Daily, roughly 6am–11pm',
+    hours: 'Fall 2026 (through Dec 17): Mon–Thu 6am–11pm, Fri 6am–10pm, Sat–Sun 9am–10pm; closed Dec 18–Jan 18',
     noise: 4, outlets: 2, wifi: 4, seating: 4,
     seating_types: ['couches', 'tables'],
     scenery_tags: ['modern'],
@@ -229,7 +231,7 @@ export const seedLocations = [
     address: '500 S Goodwin Ave, Urbana',
     lat: 40.108,
     lng: -88.2223,
-    hours: 'Lobby generally open daytime; varies on show nights',
+    hours: 'Fall 2026 building hours (through Dec 10): daily 7am–11pm',
     noise: 2, outlets: 2, wifi: 3, seating: 5,
     seating_types: ['tables', 'couches'],
     scenery_tags: ['views', 'natural-light', 'food-nearby'],
