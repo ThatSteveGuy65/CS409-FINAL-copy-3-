@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
 const inputCls =
-  'w-full rounded-xl border border-slate-300 bg-white p-3 text-base focus:border-illini-blue focus:outline-none aria-[invalid=true]:border-rose-500 sm:text-sm';
+  'w-full rounded-xl border border-line bg-surface p-3 text-base focus:border-link focus:outline-none aria-[invalid=true]:border-rose-500 sm:text-sm';
 
 export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const { user, enabled, signIn, signUp } = useAuth();
@@ -52,9 +52,9 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
   return (
     <main id="main" className="mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-md flex-col justify-center p-4">
-      <div className="rounded-3xl bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="text-2xl font-bold text-illini-blue">{isSignup ? 'Create your account' : 'Log in'}</h1>
-        <p className="mt-1 text-sm text-slate-600">
+      <div className="rounded-3xl bg-surface p-6 shadow-sm sm:p-8">
+        <h1 className="text-2xl font-bold text-link">{isSignup ? 'Create your account' : 'Log in'}</h1>
+        <p className="mt-1 text-sm text-muted">
           {isSignup ? 'Rate and review study spots around campus.' : 'Welcome back! Log in to write and manage reviews.'}
         </p>
 
@@ -79,15 +79,15 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
             <div>
-              <label htmlFor="email" className="mb-1 block text-sm font-semibold text-slate-800">
+              <label htmlFor="email" className="mb-1 block text-sm font-semibold text-ink">
                 Email
               </label>
               <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
             </div>
             {isSignup && (
               <div>
-                <label htmlFor="username" className="mb-1 block text-sm font-semibold text-slate-800">
-                  Username <span className="font-normal text-slate-500">(shown on your reviews)</span>
+                <label htmlFor="username" className="mb-1 block text-sm font-semibold text-ink">
+                  Username <span className="font-normal text-muted">(shown on your reviews)</span>
                 </label>
                 <input
                   id="username"
@@ -99,13 +99,13 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
                   aria-describedby="username-hint"
                   className={inputCls}
                 />
-                <p id="username-hint" className={`mt-1 text-xs ${usernameError ? 'text-rose-700' : 'text-slate-500'}`}>
+                <p id="username-hint" className={`mt-1 text-xs ${usernameError ? 'text-danger' : 'text-muted'}`}>
                   {usernameError ?? '3–24 letters, numbers, or underscores.'}
                 </p>
               </div>
             )}
             <div>
-              <label htmlFor="password" className="mb-1 block text-sm font-semibold text-slate-800">
+              <label htmlFor="password" className="mb-1 block text-sm font-semibold text-ink">
                 Password
               </label>
               <div className="relative">
@@ -123,14 +123,14 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded px-2 py-1 text-xs font-semibold text-illini-blue"
+                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded px-2 py-1 text-xs font-semibold text-link"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
               {isSignup && (
-                <p id="password-hint" className={`mt-1 text-xs ${passwordError ? 'text-rose-700' : 'text-slate-500'}`}>
+                <p id="password-hint" className={`mt-1 text-xs ${passwordError ? 'text-danger' : 'text-muted'}`}>
                   {passwordError ?? 'At least 8 characters.'}
                 </p>
               )}
@@ -146,9 +146,9 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           </form>
         )}
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-muted">
           {isSignup ? 'Already have an account? ' : 'New here? '}
-          <Link to={isSignup ? '/login' : '/signup'} state={location.state} className="font-semibold text-illini-blue underline">
+          <Link to={isSignup ? '/login' : '/signup'} state={location.state} className="font-semibold text-link underline">
             {isSignup ? 'Log in' : 'Create an account'}
           </Link>
         </p>

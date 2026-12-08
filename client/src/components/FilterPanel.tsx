@@ -24,12 +24,12 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
   };
 
   return (
-    <section aria-label="Search and filters" className="space-y-3 border-b border-white/10 bg-illini-blue-light p-4 text-white">
+    <section aria-label="Search and filters" className="space-y-3 border-b border-line bg-surface p-4 text-ink">
       <div className="relative">
         <label htmlFor="spot-search" className="sr-only">
           Search study spots
         </label>
-        <span aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400">
+        <span aria-hidden className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted">
           🔍
         </span>
         <input
@@ -38,7 +38,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
           value={filters.q}
           onChange={(e) => setFilters({ q: e.target.value })}
           placeholder="Search by name, vibe, or feature…"
-          className="w-full rounded-xl border border-slate-300 bg-card py-2.5 pr-3 pl-10 text-base placeholder:text-slate-600 focus:border-illini-blue focus:outline-none sm:text-sm"
+          className="w-full rounded-xl border border-line bg-surface py-2.5 pr-3 pl-10 text-base placeholder:text-muted focus:border-link focus:outline-none sm:text-sm"
         />
       </div>
 
@@ -64,9 +64,9 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
         </Chip>
       </div>
       {locationStatus === 'denied' && (
-        <p className="text-xs text-rose-300">Location access is blocked. Allow it in your browser settings to sort by distance.</p>
+        <p className="text-xs text-danger">Location access is blocked. Allow it in your browser settings to sort by distance.</p>
       )}
-      {locationStatus === 'locating' && <p className="text-xs text-slate-200">Finding your location…</p>}
+      {locationStatus === 'locating' && <p className="text-xs text-muted">Finding your location…</p>}
 
       <div className="flex items-center justify-between gap-2">
         <button
@@ -74,17 +74,17 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="more-filters"
-          className="inline-flex items-center gap-1 rounded-lg py-1 text-sm font-semibold text-white hover:underline"
+          className="inline-flex items-center gap-1 rounded-lg py-1 text-sm font-semibold text-ink hover:underline"
         >
           {open ? 'Hide filters' : 'More filters'}
           {activeCount > 0 && (
-            <span className="rounded-full bg-illini-orange px-1.5 text-xs text-white">{activeCount}</span>
+            <span className="rounded-full bg-action px-1.5 text-xs text-white">{activeCount}</span>
           )}
           <span aria-hidden>{open ? '▴' : '▾'}</span>
         </button>
         <div className="flex items-center gap-2">
           {(activeCount > 0 || filters.q) && (
-            <button type="button" onClick={clearFilters} className="text-sm text-white/80 underline hover:text-white">
+            <button type="button" onClick={clearFilters} className="text-sm text-muted underline hover:text-ink">
               Clear all
             </button>
           )}
@@ -99,7 +99,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
               if (sort === 'distance' && !hasLocation) requestLocation();
               setFilters({ sort });
             }}
-            className="rounded-lg border border-slate-300 bg-card py-1.5 pr-7 pl-2 text-sm"
+            className="rounded-lg border border-line bg-surface py-1.5 pr-7 pl-2 text-sm"
           >
             {Object.entries(SORT_LABELS).map(([k, v]) => (
               <option key={k} value={k}>
@@ -144,14 +144,14 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="ratingMin" className="mb-1 block text-sm font-semibold text-white">
+              <label htmlFor="ratingMin" className="mb-1 block text-sm font-semibold text-ink">
                 Rating
               </label>
               <select
                 id="ratingMin"
                 value={filters.ratingMin ?? ''}
                 onChange={(e) => setFilters({ ratingMin: e.target.value ? Number(e.target.value) : undefined })}
-                className="w-full rounded-lg border border-slate-300 bg-card p-2 text-sm"
+                className="w-full rounded-lg border border-line bg-surface p-2 text-sm"
               >
                 <option value="">Any</option>
                 <option value="3">3★ and up</option>
@@ -160,7 +160,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
               </select>
             </div>
             <div>
-              <label htmlFor="maxWalkMin" className="mb-1 block text-sm font-semibold text-white">
+              <label htmlFor="maxWalkMin" className="mb-1 block text-sm font-semibold text-ink">
                 Walking distance
               </label>
               <select
@@ -170,7 +170,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
                   if (!hasLocation) requestLocation();
                   setFilters({ maxWalkMin: e.target.value ? Number(e.target.value) : undefined });
                 }}
-                className="w-full rounded-lg border border-slate-300 bg-card p-2 text-sm"
+                className="w-full rounded-lg border border-line bg-surface p-2 text-sm"
               >
                 <option value="">Any distance</option>
                 <option value="5">Within 5 min</option>
@@ -205,7 +205,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
 function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div role="group" aria-label={label}>
-      <p className="mb-1.5 text-sm font-semibold text-white">{label}</p>
+      <p className="mb-1.5 text-sm font-semibold text-ink">{label}</p>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );
@@ -226,14 +226,14 @@ function LevelSelect({
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <label htmlFor={id} className="text-sm font-semibold text-white">
+      <label htmlFor={id} className="text-sm font-semibold text-ink">
         {label}
       </label>
       <select
         id={id}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value ? Number(e.target.value) : undefined)}
-        className="w-40 rounded-lg border border-slate-300 bg-white p-2 text-sm"
+        className="w-40 rounded-lg border border-line bg-surface p-2 text-sm"
       >
         <option value="">Any</option>
         {words.map((w, i) => (

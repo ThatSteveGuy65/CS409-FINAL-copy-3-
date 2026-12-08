@@ -44,7 +44,7 @@ export function ExplorePage() {
     <div className="relative flex h-[calc(100dvh-3.5rem)] overflow-hidden">
       <div
         ref={sidebarRef}
-        className={`w-full shrink-0 overflow-y-auto bg-blue-950 md:block md:w-[420px] md:border-r md:border-slate-200 ${
+        className={`w-full shrink-0 overflow-y-auto bg-cloud md:block md:w-[420px] md:border-r md:border-line ${
           mobileView === 'map' ? 'hidden' : 'block'
         }`}
       >

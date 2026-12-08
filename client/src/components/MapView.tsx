@@ -14,8 +14,8 @@ function pinIcon(spot: StudySpot, state: 'default' | 'hover' | 'selected') {
     state === 'selected'
       ? 'background:#FF5F05;color:#fff;border-color:#fff'
       : state === 'hover'
-        ? 'background:#13294B;color:#fff;border-color:#fff'
-        : 'background:#fff;color:#13294B;border-color:#13294B';
+        ? 'background:var(--selected);color:var(--selected-ink);border-color:var(--link)'
+        : 'background:var(--surface);color:var(--ink);border-color:var(--line)';
   return L.divIcon({
     className: 'spot-pin',
     iconSize: [size, size],

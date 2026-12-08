@@ -26,9 +26,9 @@ export function MyReviewsPage() {
   if (!user) return <Navigate to="/login" state={{ from: location }} replace />;
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-blue-950">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-cloud">
     <main id="main" className="mx-auto max-w-2xl space-y-4 p-4 sm:py-8">
-      <h1 className="text-2xl font-bold text-white">My reviews</h1>
+      <h1 className="text-2xl font-bold text-ink">My reviews</h1>
       {error && <Notice tone="error">{error}</Notice>}
       {!reviews && !error && <Spinner label="Loading your reviews" />}
       {reviews?.length === 0 && (
@@ -45,7 +45,7 @@ export function MyReviewsPage() {
           review={r}
           isMine
           title={
-            <Link to={`/spots/${r.locationId}`} className="mb-2 block text-lg font-semibold text-sky-300 underline-offset-2 hover:underline">
+            <Link to={`/spots/${r.locationId}`} className="mb-2 block text-lg font-semibold text-link underline-offset-2 hover:underline">
               {r.locationName}
             </Link>
           }

@@ -33,7 +33,7 @@ export function SpotList({ spots, total, loading, error, hoveredId, onHover, onC
 
   return (
     <section aria-label="Results" className="p-4">
-      <p className="mb-3 text-sm text-blue-100" aria-live="polite">
+      <p className="mb-3 text-sm text-muted" aria-live="polite">
         {loading ? 'Updating…' : `Showing ${spots.length} of ${total} spots`}
       </p>
       {spots.length === 0 ? (
@@ -54,14 +54,14 @@ export function SpotList({ spots, total, loading, error, hoveredId, onHover, onC
                 onMouseLeave={() => onHover(null)}
                 onFocus={() => onHover(s.id)}
                 onBlur={() => onHover(null)}
-                className={`block rounded-2xl border bg-blue-900 p-4 shadow-sm transition hover:border-sky-300 hover:shadow ${
-                  hoveredId === s.id ? 'border-sky-300' : 'border-blue-800'
+                className={`block rounded-2xl border bg-surface p-4 shadow-sm transition hover:border-link hover:shadow ${
+                  hoveredId === s.id ? 'border-link' : 'border-line'
                 }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h3 className="font-semibold text-white">{s.name}</h3>
-                    <p className="text-sm text-blue-200">
+                    <h3 className="font-semibold text-ink">{s.name}</h3>
+                    <p className="text-sm text-muted">
                       <span aria-hidden>{CATEGORY_EMOJI[s.category]} </span>
                       {CATEGORY_LABELS[s.category]}
                     </p>
@@ -69,17 +69,17 @@ export function SpotList({ spots, total, loading, error, hoveredId, onHover, onC
                   <BusyBadge level={s.busyLevel} />
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                  <Stars value={s.rating} light />
-                  {s.reviewCount > 0 && <span className="text-blue-200">({s.reviewCount})</span>}
+                  <Stars value={s.rating} />
+                  {s.reviewCount > 0 && <span className="text-muted">({s.reviewCount})</span>}
                   {formatDistance(s.distanceMeters, s.walkMinutes) && (
-                    <span className="text-blue-200">{formatDistance(s.distanceMeters, s.walkMinutes)}</span>
+                    <span className="text-muted">{formatDistance(s.distanceMeters, s.walkMinutes)}</span>
                   )}
                 </div>
                 <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
                   {(['noise', 'outlets', 'wifi'] as const).map((a) => (
-                    <div key={a} className="rounded-lg bg-white/10 px-2 py-1.5">
-                      <dt className="text-blue-200">{a === 'wifi' ? 'Wi-Fi' : a[0].toUpperCase() + a.slice(1)}</dt>
-                      <dd className="font-semibold text-white">{scaleWord(a, s[a])}</dd>
+                    <div key={a} className="rounded-lg bg-subtle px-2 py-1.5">
+                      <dt className="text-muted">{a === 'wifi' ? 'Wi-Fi' : a[0].toUpperCase() + a.slice(1)}</dt>
+                      <dd className="font-semibold text-ink">{scaleWord(a, s[a])}</dd>
                     </div>
                   ))}
                 </dl>

@@ -16,14 +16,14 @@ export function BusyChart({ values, currentHour }: { values: number[]; currentHo
           return (
             <div key={h} className="flex h-full flex-1 flex-col justify-end" title={`${formatHour(h)}: ${v}%`}>
               <div
-                className={`rounded-t-sm ${isNow ? 'bg-illini-orange' : 'bg-sky-300/40'}`}
+                className={`rounded-t-sm ${isNow ? 'bg-action' : 'bg-link/30'}`}
                 style={{ height: `${Math.max(v, 2)}%` }}
               />
             </div>
           );
         })}
       </div>
-      <div className="mt-1 flex justify-between text-[11px] text-blue-200" aria-hidden>
+      <div className="mt-1 flex justify-between text-[11px] text-muted" aria-hidden>
         {[6, 9, 12, 15, 18, 21, 0].map((h) => (
           <span key={h}>{formatHour(h)}</span>
         ))}

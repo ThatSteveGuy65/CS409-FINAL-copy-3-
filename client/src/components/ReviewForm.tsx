@@ -39,15 +39,15 @@ export function ReviewForm({ initial, submitLabel, onSubmit, onCancel }: Props) 
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-blue-800 bg-blue-900 p-4" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-line bg-surface p-4" noValidate>
       <StarInput label="Overall rating" value={v.rating} onChange={(rating) => set({ rating })} />
       <ScaleInput attr="noise" value={v.noise} onChange={(noise) => set({ noise })} />
       <ScaleInput attr="outlets" value={v.outlets} onChange={(outlets) => set({ outlets })} />
       <ScaleInput attr="wifi" value={v.wifi} onChange={(wifi) => set({ wifi })} />
       <ScaleInput attr="seating" value={v.seating} onChange={(seating) => set({ seating })} />
       <div>
-        <label htmlFor="review-body" className="mb-1 block text-sm font-semibold text-white">
-          Your review <span className="font-normal text-blue-200">(optional)</span>
+        <label htmlFor="review-body" className="mb-1 block text-sm font-semibold text-ink">
+          Your review <span className="font-normal text-muted">(optional)</span>
         </label>
         <textarea
           id="review-body"
@@ -56,10 +56,10 @@ export function ReviewForm({ initial, submitLabel, onSubmit, onCancel }: Props) 
           value={v.body}
           onChange={(e) => set({ body: e.target.value })}
           placeholder="What's it like to study here? Best floor, best time to go, tips…"
-          className="w-full rounded-xl border border-slate-300 bg-white p-3 text-base text-slate-900 focus:border-illini-blue focus:outline-none sm:text-sm"
+          className="w-full rounded-xl border border-line bg-surface p-3 text-base text-ink focus:border-link focus:outline-none sm:text-sm"
           aria-describedby="review-count"
         />
-        <p id="review-count" className="text-right text-xs text-blue-200">
+        <p id="review-count" className="text-right text-xs text-muted">
           {v.body.length} / {MAX}
         </p>
       </div>

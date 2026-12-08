@@ -2,16 +2,16 @@ import { useId, type ReactNode } from 'react';
 import { BUSY_LABELS, BUSY_STYLES, SCALES, scaleWord, type Attribute } from '../lib/labels';
 import type { BusyLevel } from '../types';
 
-export function Stars({ value, size = 'sm', light = false }: { value: number | null; size?: 'sm' | 'lg'; light?: boolean }) {
+export function Stars({ value, size = 'sm' }: { value: number | null; size?: 'sm' | 'lg' }) {
   const cls = size === 'lg' ? 'text-xl' : 'text-sm';
-  if (value == null) return <span className={`text-sm ${light ? 'text-blue-200' : 'text-slate-500'}`}>No ratings yet</span>;
+  if (value == null) return <span className="text-sm text-muted">No ratings yet</span>;
   return (
     <span className={`inline-flex items-center gap-1 ${cls}`} aria-label={`${value} out of 5 stars`}>
       <span aria-hidden className="tracking-tight text-illini-orange">
         {'★'.repeat(Math.round(value))}
-        <span className={light ? 'text-white/25' : 'text-slate-300'}>{'★'.repeat(5 - Math.round(value))}</span>
+        <span className="text-line">{'★'.repeat(5 - Math.round(value))}</span>
       </span>
-      <span className={`font-semibold ${light ? 'text-white' : 'text-slate-800'}`}>{value.toFixed(1)}</span>
+      <span className="font-semibold text-ink">{value.toFixed(1)}</span>
     </span>
   );
 }
@@ -21,7 +21,7 @@ export function StarInput({ value, onChange, label }: { value: number; onChange:
   const name = useId();
   return (
     <fieldset>
-      <legend className="mb-1 text-sm font-semibold text-white">{label}</legend>
+      <legend className="mb-1 text-sm font-semibold text-ink">{label}</legend>
       <div className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
           <label key={n} className="relative cursor-pointer">
@@ -36,7 +36,7 @@ export function StarInput({ value, onChange, label }: { value: number; onChange:
             <span
               aria-hidden
               className={`block rounded-md px-0.5 text-3xl leading-none transition peer-focus-visible:outline-2 peer-focus-visible:outline-illini-orange ${
-                n <= value ? 'text-illini-orange' : 'text-white/25 hover:text-orange-300'
+                n <= value ? 'text-illini-orange' : 'text-line hover:text-orange-300'
               }`}
             >
               ★
@@ -46,7 +46,7 @@ export function StarInput({ value, onChange, label }: { value: number; onChange:
             </span>
           </label>
         ))}
-        {value > 0 && <span className="ml-2 self-center text-sm text-blue-200">{value} / 5</span>}
+        {value > 0 && <span className="ml-2 self-center text-sm text-muted">{value} / 5</span>}
       </div>
     </fieldset>
   );
@@ -58,7 +58,7 @@ export function ScaleInput({ attr, value, onChange }: { attr: Attribute; value: 
   const { label, words } = SCALES[attr];
   return (
     <fieldset>
-      <legend className="mb-1 text-sm font-semibold text-white">{label}</legend>
+      <legend className="mb-1 text-sm font-semibold text-ink">{label}</legend>
       <div className="grid grid-cols-5 gap-1">
         {words.map((w, i) => (
           <label key={w} className="relative cursor-pointer">
@@ -70,7 +70,7 @@ export function ScaleInput({ attr, value, onChange }: { attr: Attribute; value: 
               onChange={() => onChange(i + 1)}
               className="peer sr-only"
             />
-            <span className="block rounded-lg border border-slate-200 bg-white px-1 py-2 text-center text-xs font-medium text-slate-700 transition peer-checked:border-sky-300 peer-checked:bg-sky-300 peer-checked:text-blue-950 peer-focus-visible:outline-2 peer-focus-visible:outline-illini-orange hover:border-slate-400">
+            <span className="block rounded-lg border border-line bg-surface px-1 py-2 text-center text-xs font-medium text-ink transition peer-checked:border-link peer-checked:bg-selected peer-checked:text-selected-ink peer-focus-visible:outline-2 peer-focus-visible:outline-illini-orange hover:border-link">
               {w}
             </span>
           </label>
@@ -84,18 +84,18 @@ export function Meter({ attr, value }: { attr: Attribute; value: number }) {
   return (
     <div>
       <div className="flex items-baseline justify-between text-sm">
-        <span className="text-blue-200">{SCALES[attr].label}</span>
-        <span className="font-semibold text-white">{scaleWord(attr, value)}</span>
+        <span className="text-muted">{SCALES[attr].label}</span>
+        <span className="font-semibold text-ink">{scaleWord(attr, value)}</span>
       </div>
       <div
-        className="mt-1 h-2 rounded-full bg-white/15"
+        className="mt-1 h-2 rounded-full bg-subtle"
         role="meter"
         aria-valuemin={1}
         aria-valuemax={5}
         aria-valuenow={value}
         aria-label={SCALES[attr].label}
       >
-        <div className="h-2 rounded-full bg-sky-400" style={{ width: `${(value / 5) * 100}%` }} />
+        <div className="h-2 rounded-full bg-link" style={{ width: `${(value / 5) * 100}%` }} />
       </div>
     </div>
   );
@@ -126,8 +126,8 @@ export function Chip({
       onClick={onClick}
       className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition ${
         selected
-          ? 'border-white bg-white text-illini-blue'
-          : 'border-white/40 bg-transparent text-white hover:border-white'
+          ? 'border-selected bg-selected text-selected-ink'
+          : 'border-line bg-transparent text-ink hover:border-link'
       }`}
     >
       {children}
@@ -136,13 +136,13 @@ export function Chip({
 }
 
 export function Tag({ children }: { children: ReactNode }) {
-  return <span className="rounded-md bg-white/10 px-2 py-0.5 text-xs font-medium text-blue-100">{children}</span>;
+  return <span className="rounded-md bg-subtle px-2 py-0.5 text-xs font-medium text-muted">{children}</span>;
 }
 
 export function Spinner({ label = 'Loading' }: { label?: string }) {
   return (
-    <div role="status" className="flex items-center justify-center gap-2 p-8 text-slate-500">
-      <span className="size-5 animate-spin rounded-full border-2 border-slate-300 border-t-illini-orange" aria-hidden />
+    <div role="status" className="flex items-center justify-center gap-2 p-8 text-muted">
+      <span className="size-5 animate-spin rounded-full border-2 border-line border-t-illini-orange" aria-hidden />
       <span className="text-sm">{label}…</span>
     </div>
   );
@@ -153,7 +153,7 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'error'; c
     <div
       role={tone === 'error' ? 'alert' : undefined}
       className={`rounded-xl border p-4 text-sm ${
-        tone === 'error' ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-slate-200 bg-white text-slate-700'
+        tone === 'error' ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-line bg-surface text-ink'
       }`}
     >
       {children}
@@ -163,10 +163,10 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'error'; c
 
 export const buttonStyles = {
   primary:
-    'inline-flex items-center justify-center gap-2 rounded-xl bg-illini-orange px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-illini-orange-dark disabled:cursor-not-allowed disabled:opacity-60',
+    'inline-flex items-center justify-center gap-2 rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60',
   secondary:
-    'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 disabled:opacity-60',
+    'inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-subtle disabled:opacity-60',
   danger:
     'inline-flex items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-800 disabled:opacity-60',
-  ghost: 'inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-sky-300 hover:bg-white/10',
+  ghost: 'inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-link hover:bg-subtle',
 };

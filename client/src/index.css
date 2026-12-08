@@ -5,21 +5,77 @@
   --color-illini-orange-dark: #c84500; /* AA contrast on white for text */
   --color-illini-blue: #13294b;
   --color-illini-blue-light: #1e3a66;
-  --color-cloud: #5292f2;
-  --color-card: #7eb1fc;
-  --color-slate-500: #1e293b;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@theme inline {
+  --color-cloud: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-selected: var(--selected);
+  --color-selected-ink: var(--selected-ink);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-danger: var(--danger);
+}
+
+:root {
+  color-scheme: light;
+  --page: #f3f5f8;
+  --surface: #ffffff;
+  --subtle: #e9eef4;
+  --ink: #17253b;
+  --muted: #526178;
+  --line: #ccd5e0;
+  --link: #245ca3;
+  --selected: #203c62;
+  --selected-ink: #ffffff;
+  --action: #b94309;
+  --action-hover: #963307;
+  --danger: #be123c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #101722;
+  --surface: #192332;
+  --subtle: #253247;
+  --ink: #e9eef6;
+  --muted: #aab8cd;
+  --line: #3d4e65;
+  --link: #93c5fd;
+  --selected: #b8d6ff;
+  --selected-ink: #15253b;
+  --action: #b94309;
+  --action-hover: #963307;
+  --danger: #fda4af;
 }
 
 @layer base {
   html, body, #root { height: 100%; }
-  body { @apply bg-cloud text-slate-900 antialiased; }
+  body { @apply bg-cloud text-ink antialiased; }
+  input, textarea { @apply placeholder:text-muted; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-illini-orange; }
 }
 
 /* Leaflet custom pins (L.divIcon) */
 .spot-pin { background: transparent; border: 0; }
-.leaflet-container { font: inherit; }
+.leaflet-container { font: inherit; background: var(--page); }
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(.5) brightness(1.1) contrast(.85);
+}
+.leaflet-bar a, .leaflet-bar a:hover,
+.leaflet-container .leaflet-control-attribution, .leaflet-tooltip {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.leaflet-container .leaflet-control-attribution a { color: var(--link); }
+.leaflet-tooltip-top:before { border-top-color: var(--surface); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
