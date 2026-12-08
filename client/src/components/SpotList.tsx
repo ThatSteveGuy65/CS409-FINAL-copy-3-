@@ -58,9 +58,9 @@ export function SpotList({ spots, total, loading, error, hoveredId, onHover, onC
                   hoveredId === s.id ? 'border-illini-blue' : 'border-slate-200'
                 }`}
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h3 className="truncate font-semibold text-slate-900">{s.name}</h3>
+                    <h3 className="font-semibold text-slate-900">{s.name}</h3>
                     <p className="text-sm text-slate-600">
                       <span aria-hidden>{CATEGORY_EMOJI[s.category]} </span>
                       {CATEGORY_LABELS[s.category]}

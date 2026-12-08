@@ -25,7 +25,7 @@ npm install
 npm run dev          # API on :4000, web app on http://localhost:5173
 ```
 
-With no Supabase keys, the API serves the 14 seed spots from memory, so you can **browse, search, filter, and use the map right away**. Logging in and writing reviews need Supabase (below).
+With no Supabase keys, the API serves 17 active study spots from memory (plus an archived UGL record for old links and review history), so you can **browse, search, filter, and use the map right away**. Logging in and writing reviews need Supabase (below).
 
 ## Connect Supabase (one person sets this up, then shares the keys privately)
 
@@ -50,6 +50,16 @@ With no Supabase keys, the API serves the 14 seed spots from memory, so you can 
 | `npm run build` | Type-check and build the frontend into `client/dist` |
 | `npm run lint` | Type-check the frontend |
 | `npm run seed` | Upsert seed locations into Supabase |
+| `npm run seed -w server -- --dry-run` | Preview location rows without writing to Supabase |
+
+For an existing shared database, target only the locations you intend to change. The directory expansion is:
+
+```bash
+npm run seed -w server -- --dry-run --ids=orange-room,siebel-center-design,music-performing-arts-library,ricker-library,undergrad-library
+# After reviewing the preview, omit --dry-run to apply the five location rows.
+```
+
+This preserves location IDs, reviews, and profiles. Do not delete the old UGL row: reviews reference it. New source/access information is maintained in `server/src/data/locationDetails.js`, with no database migration required. See [location sources](docs/location-sources.md).
 
 ## How it works
 
@@ -59,6 +69,8 @@ With no Supabase keys, the API serves the 14 seed spots from memory, so you can 
 - **Filters** live in the URL (`/?noiseMax=2&outletsMin=4`), so reload, back/forward, and sharing a link all keep them.
 
 See [docs/api.md](docs/api.md) for the endpoints and [docs/project-plan.md](docs/project-plan.md) for the requirement checklist, roles, and timeline.
+
+For the final handoff, see [the observed evaluation results](docs/heuristic-evaluation.md), [design explanation](docs/design-explanation.md), and [demo script and submission checklist](docs/demo-and-submission.md).
 
 ## Team
 

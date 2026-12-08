@@ -13,7 +13,7 @@ export function locationsRouter({ repo, verifyToken }) {
     const f = locationQuerySchema.parse(req.query);
     const hour = f.hour ?? campusHour();
     const origin = f.lat != null ? { lat: f.lat, lng: f.lng } : null;
-    const all = (await repo.listLocations()).map((l) => withContext(l, { hour, origin }));
+    const all = (await repo.listLocations()).filter((l) => !l.archived).map((l) => withContext(l, { hour, origin }));
     const data = filterAndSort(all, f);
     res.json({ data, meta: { count: data.length, total: all.length, hour } });
   });
@@ -36,7 +36,9 @@ export function locationsRouter({ repo, verifyToken }) {
 
   // POST /api/locations/:id/reviews   (auth)
   router.post('/:id/reviews', requireAuth(verifyToken), async (req, res) => {
-    if (!(await repo.getLocation(req.params.id))) throw new HttpError(404, 'Study spot not found.');
+    const location = await repo.getLocation(req.params.id);
+    if (!location) throw new HttpError(404, 'Study spot not found.');
+    if (location.archived) throw new HttpError(409, 'This spot is closed and no longer accepts new reviews.');
     const body = reviewSchema.parse(req.body ?? {});
     const review = await repo.createReview(req.user.id, req.params.id, body);
     res.status(201).location(`/api/reviews/${review.id}`).json({ data: review });

@@ -7,12 +7,21 @@ import { createMemoryRepo } from '../src/repositories/memoryRepo.js';
 // Fake auth: tokens "alice" and "bob" are valid users.
 const users = { alice: { id: 'a1111111-0000-0000-0000-000000000000' }, bob: { id: 'b2222222-0000-0000-0000-000000000000' } };
 const verifyToken = async (t) => users[t] ?? null;
+const historicReviewId = 'c1111111-0000-0000-0000-000000000000';
 
 let server;
 let base;
 
 before(async () => {
-  const repo = createMemoryRepo({ locations: seedLocations, usernames: { [users.alice.id]: 'alice', [users.bob.id]: 'bob' } });
+  const repo = createMemoryRepo({
+    locations: seedLocations,
+    usernames: { [users.alice.id]: 'alice', [users.bob.id]: 'bob' },
+    reviews: [{
+      id: historicReviewId, location_id: 'undergrad-library', user_id: users.bob.id,
+      rating: 4, noise: 3, outlets: 4, wifi: 4, seating: 2, body: 'Historical review from before closure.',
+      created_at: '2022-05-01T12:00:00Z', updated_at: '2022-05-01T12:00:00Z',
+    }],
+  });
   server = createApp({ repo, verifyToken }).listen(0);
   await new Promise((r) => server.once('listening', r));
   base = `http://localhost:${server.address().port}/api`;
@@ -48,6 +57,27 @@ test('400 on invalid filters, 404 on unknown spot', async () => {
 test('writing a review requires login', async () => {
   assert.equal((await call('/locations/grainger-library/reviews', { method: 'POST', body: review })).status, 401);
   assert.equal((await call('/locations/grainger-library/reviews', { method: 'POST', body: review, token: 'mallory' })).status, 401);
+});
+
+test('archived locations retain detail/history but reject new reviews', async () => {
+  const list = await call('/locations');
+  assert.ok(!list.json.data.some((l) => l.id === 'undergrad-library'));
+  assert.equal(list.json.meta.total, seedLocations.length - 1);
+  const detail = await call('/locations/undergrad-library');
+  assert.equal(detail.status, 200);
+  assert.equal(detail.json.data.archived, true);
+  assert.equal(detail.json.data.reviewCount, 1);
+  assert.equal((await call('/locations/undergrad-library/reviews')).json.data[0].id, historicReviewId);
+  assert.equal((await call('/locations/undergrad-library/reviews', { method: 'POST', body: review, token: 'alice' })).status, 409);
+});
+
+test('owners retain control of archived review history', async () => {
+  const mine = await call('/me/reviews', { token: 'bob' });
+  assert.ok(mine.json.data.some((r) => r.id === historicReviewId));
+  assert.equal((await call(`/reviews/${historicReviewId}`, { method: 'PUT', body: review, token: 'alice' })).status, 403);
+  assert.equal((await call(`/reviews/${historicReviewId}`, { method: 'PUT', body: review, token: 'bob' })).status, 200);
+  assert.equal((await call(`/reviews/${historicReviewId}`, { method: 'DELETE', token: 'alice' })).status, 403);
+  assert.equal((await call(`/reviews/${historicReviewId}`, { method: 'DELETE', token: 'bob' })).status, 204);
 });
 
 test('review lifecycle: create, duplicate, edit, ownership, delete', async () => {

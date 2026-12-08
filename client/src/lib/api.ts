@@ -49,7 +49,7 @@ function toQuery(filters: Partial<Filters>, origin?: Origin | null) {
     p.delete('maxWalkMin');
     if (p.get('sort') === 'distance') p.delete('sort');
   }
-  p.set('hour', String(new Date().getHours()));
+  // The API defaults to campus time, regardless of the browser's time zone.
   return p.toString();
 }
 

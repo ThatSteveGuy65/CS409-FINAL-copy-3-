@@ -97,30 +97,44 @@ export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
           <span className="text-sm text-slate-500">
             {spot.reviewCount} review{spot.reviewCount === 1 ? '' : 's'}
           </span>
-          <BusyBadge level={spot.busyLevel} />
+          {!spot.archived && <BusyBadge level={spot.busyLevel} />}
         </div>
         {distance && <p className="text-sm text-slate-600">{distance}</p>}
       </header>
 
-      <p className="text-slate-700">{spot.description}</p>
+      {spot.archived ? (
+        <Notice>This location is closed. Existing reviews are kept for reference. <Link to="/spots/orange-room" className="font-semibold underline">Explore the Orange Room</Link>.</Notice>
+      ) : <p className="text-slate-700">{spot.description}</p>}
 
       <dl className="grid gap-3 rounded-2xl bg-white p-4 text-sm shadow-sm sm:grid-cols-2">
         <div>
           <dt className="font-semibold text-slate-800">Hours</dt>
-          <dd className="text-slate-600">{spot.hours}</dd>
+          <dd className="text-slate-600">{spot.archived ? 'Closed to the public' : spot.hours}</dd>
+          {!spot.archived && <dd className="mt-1 text-xs text-slate-500">Hours can change during breaks and exams. Check before visiting.</dd>}
         </div>
         <div>
           <dt className="font-semibold text-slate-800">Address</dt>
           <dd className="text-slate-600">
             {spot.address}{' '}
-            <a href={directions} target="_blank" rel="noreferrer" className="font-semibold text-illini-blue underline">
+            {!spot.archived && <a href={directions} target="_blank" rel="noreferrer" className="font-semibold text-illini-blue underline">
               Directions<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </a>}
           </dd>
         </div>
       </dl>
 
-      <section aria-labelledby="study-conditions" className="space-y-3 rounded-2xl bg-white p-4 shadow-sm">
+      {spot.sourceUrl && (
+        <section aria-label="Plan your visit" className="space-y-2 rounded-2xl bg-white p-4 text-sm shadow-sm">
+          <h3 className="font-semibold text-slate-900">Plan your visit</h3>
+          <p className="text-slate-600">{spot.accessNotes}</p>
+          <a href={spot.sourceUrl} target="_blank" rel="noreferrer" className="inline-block font-semibold text-illini-blue underline">
+            Official information and hours<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <p className="text-xs text-slate-500">Source checked {spot.checkedAt}. Map pins and walking times are approximate.</p>
+        </section>
+      )}
+
+      {!spot.archived && <section aria-labelledby="study-conditions" className="space-y-3 rounded-2xl bg-white p-4 shadow-sm">
         <h3 id="study-conditions" className="font-semibold text-slate-900">
           Study conditions
           <span className="ml-2 text-xs font-normal text-slate-500">
@@ -131,15 +145,15 @@ export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
         <Meter attr="outlets" value={spot.outlets} />
         <Meter attr="wifi" value={spot.wifi} />
         <Meter attr="seating" value={spot.seating} />
-      </section>
+      </section>}
 
-      <section aria-labelledby="busy-times" className="rounded-2xl bg-white p-4 shadow-sm">
+      {!spot.archived && <section aria-labelledby="busy-times" className="rounded-2xl bg-white p-4 shadow-sm">
         <h3 id="busy-times" className="mb-3 font-semibold text-slate-900">
           Usually busy
           <span className="ml-2 text-xs font-normal text-slate-500">typical day · sample data</span>
         </h3>
-        <BusyChart values={spot.busyTimes} currentHour={new Date().getHours()} />
-      </section>
+        <BusyChart values={spot.busyTimes} currentHour={Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hourCycle: 'h23' }).format(new Date())) % 24} />
+      </section>}
 
       <section aria-label="Seating and vibe" className="space-y-2">
         <div className="flex flex-wrap gap-1.5">
@@ -157,14 +171,14 @@ export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
           <h3 id="reviews" className="text-lg font-bold text-illini-blue">
             Reviews
           </h3>
-          {user && !mine && !writing && (
+          {!spot.archived && user && !mine && !writing && (
             <button type="button" className={buttonStyles.primary} onClick={() => setWriting(true)}>
               Write a review
             </button>
           )}
         </div>
 
-        {!user && enabled && (
+        {!spot.archived && !user && enabled && (
           <Notice>
             <Link to="/login" state={{ from: location }} className="font-semibold text-illini-blue underline">
               Log in
@@ -177,7 +191,7 @@ export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
           </Notice>
         )}
 
-        {writing && <ReviewForm submitLabel="Post review" onSubmit={create} onCancel={() => setWriting(false)} />}
+        {!spot.archived && writing && <ReviewForm submitLabel="Post review" onSubmit={create} onCancel={() => setWriting(false)} />}
 
         {mine && (
           <ReviewItem
@@ -189,7 +203,7 @@ export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
         )}
 
         {others.length === 0 && !mine ? (
-          <p className="text-sm text-slate-600">No reviews yet. Be the first to share what studying here is like!</p>
+          <p className="text-sm text-slate-600">{spot.archived ? 'No past reviews for this location.' : 'No reviews yet. Be the first to share what studying here is like!'}</p>
         ) : (
           others.map((r) => <ReviewItem key={r.id} review={r} />)
         )}

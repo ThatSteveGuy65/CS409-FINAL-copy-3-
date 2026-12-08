@@ -57,7 +57,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
           selected={filters.busyMax === 'moderate'}
           onClick={() => setFilters({ busyMax: filters.busyMax ? undefined : 'moderate' })}
         >
-          🪑 Not packed now
+          🪑 Less busy (sample)
         </Chip>
         <Chip selected={filters.sort === 'distance'} onClick={nearMe}>
           📍 Near me

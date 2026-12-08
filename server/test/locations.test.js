@@ -8,13 +8,36 @@ const all = (hour = 14, origin = null) =>
   seedLocations.map((l) => withContext(toApiLocation(l), { hour, origin }));
 
 test('seed data is well-formed', () => {
-  assert.ok(seedLocations.length >= 10 && seedLocations.length <= 15, '10–15 locations per proposal scope');
+  assert.ok(seedLocations.length >= 10, 'at least the original prototype scope');
   const ids = new Set();
   for (const l of seedLocations) {
     assert.ok(!ids.has(l.id), `duplicate id ${l.id}`);
     ids.add(l.id);
     assert.equal(l.busy_times.length, 24, l.id);
+    assert.ok(l.busy_times.every((v) => Number.isInteger(v) && v >= 0 && v <= 100));
+    assert.ok(l.lat > 40.08 && l.lat < 40.13 && l.lng > -88.25 && l.lng < -88.20, `${l.id} must be on campus`);
     for (const k of ['noise', 'outlets', 'wifi', 'seating']) assert.ok(l[k] >= 1 && l[k] <= 5, `${l.id}.${k}`);
+  }
+});
+
+test('closed UGL is excluded from search but retains its ID and review aggregates', () => {
+  const row = seedLocations.find((l) => l.id === 'undergrad-library');
+  const spot = toApiLocation(row, { review_count: 1, avg_rating: 4 });
+  assert.equal(spot.archived, true);
+  assert.equal(spot.reviewCount, 1);
+  assert.equal(spot.rating, 4);
+  assert.ok(spot.sourceUrl.startsWith('https://www.library.illinois.edu/'));
+  assert.ok(!filterAndSort(all(), {}).some((l) => l.id === row.id));
+  assert.deepEqual(filterAndSort(all(), { q: 'Undergraduate Library' }), []);
+});
+
+test('new study locations have official visit information and can be searched', () => {
+  for (const id of ['orange-room', 'siebel-center-design', 'music-performing-arts-library', 'ricker-library']) {
+    const spot = all().find((l) => l.id === id);
+    assert.ok(spot && !spot.archived, id);
+    assert.ok(new URL(spot.sourceUrl).hostname.endsWith('.illinois.edu'));
+    assert.ok(spot.accessNotes.length > 20);
+    assert.ok(filterAndSort(all(), { q: spot.name }).some((l) => l.id === id));
   }
 });
 

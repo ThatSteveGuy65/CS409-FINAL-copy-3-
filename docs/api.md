@@ -9,7 +9,7 @@ Auth: send `Authorization: Bearer <Supabase access token>` on endpoints marked �
 |---|---|---|---|
 | GET | `/health` | | Liveness check and which store is active (`supabase` / `memory`) |
 | GET | `/locations` | | List, filter, and sort study spots |
-| GET | `/locations/:id` | | One spot with current busyness (and distance, if `lat`/`lng` given) |
+| GET | `/locations/:id` | | One spot with sampled busyness (and distance, if `lat`/`lng` given) |
 | GET | `/locations/:id/reviews` | | Reviews for a spot, newest first |
 | POST | `/locations/:id/reviews` | 🔒 | Create your review (one per user per spot) |
 | PUT | `/reviews/:id` | 🔒 owner | Replace your review |
@@ -30,19 +30,22 @@ All are optional. List values are comma-separated.
 | `ratingMin` | `4` | Average rating ≥ value (unrated spots are excluded) |
 | `seating` | `couches,booths` | Has **all** listed seating types |
 | `scenery` | `natural-light` | Has **all** listed scenery tags |
-| `busyMax` | `low` \| `moderate` | Open and below that busyness right now |
+| `busyMax` | `low` \| `moderate` | Positive sample below that threshold; does not confirm opening hours |
 | `lat`, `lng` | `40.109,-88.227` | User position; adds `distanceMeters` and `walkMinutes` |
 | `maxWalkMin` | `10` | Walk time ≤ value (needs `lat`/`lng`) |
-| `hour` | `14` | Hour (0–23) used for "busy now"; defaults to the current campus time |
+| `hour` | `14` | Hour (0–23) used for the sample curve; defaults to current America/Chicago time |
 | `sort` | `rating` | `recommended` (default), `rating`, `distance` (needs `lat`/`lng`), `quiet`, `least-busy`, `name` |
 
 Response: `{ data: Location[], meta: { count, total, hour } }`.
+
+Discovery and `meta.total` exclude archived locations. Direct detail/review GETs still work for archived IDs. New review POSTs to an archived location return 409; existing reviews remain readable and their owners can edit/delete them.
 
 ### Location
 
 ```json
 {
   "id": "grainger-library",
+  "archived": false,
   "name": "Grainger Engineering Library",
   "category": "library",
   "description": "…", "address": "…", "hours": "…",
@@ -57,6 +60,8 @@ Response: `{ data: Location[], meta: { count, total, hour } }`.
 ```
 
 `noise`/`outlets`/`wifi`/`seating` are the community averages when `reviewCount > 0`, otherwise the seeded estimates.
+
+Verified entries may also include `sourceUrl`, `accessNotes`, and `checkedAt` (ISO date). `busyNow` and `busyLevel` describe synthetic samples. The legacy `closed` level means the sample is zero, not a verified closed status. Use `archived` for a location known to be permanently unavailable.
 
 ## Review body (POST / PUT)
 

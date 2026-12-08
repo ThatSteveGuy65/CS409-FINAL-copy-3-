@@ -1,8 +1,8 @@
 // Seed study locations around the UIUC campus.
 //
-// NOTE: coordinates are approximate, and hours / busyness / attribute scores
-// are SAMPLE data for the prototype (the proposal scopes out real-time
-// occupancy). Verify each spot before the final demo.
+// Coordinates are approximate building destinations. Original hours and all
+// busyness / baseline scores are prototype estimates, not live measurements.
+// The four new places use official visit information; see docs/location-sources.md.
 //
 // Scores are 1–5:
 //   noise   1 silent … 5 loud
@@ -57,18 +57,18 @@ export const seedLocations = [
   },
   {
     id: 'undergrad-library',
-    name: 'Undergraduate Library (UGL)',
+    name: 'Undergraduate Library (closed)',
     category: 'library',
     description:
-      'Underground library next to the Main Quad. Lively upper level, quieter lower level, group study rooms you can reserve.',
+      'The former Undergraduate Library closed to the public in May 2022. This listing is retained for review history.',
     address: '1402 W Gregory Dr, Urbana',
     lat: 40.1046,
     lng: -88.2272,
-    hours: 'Open late most nights during the semester',
+    hours: 'Permanently closed as a study library',
     noise: 3, outlets: 4, wifi: 4, seating: 2,
     seating_types: ['tables', 'study-rooms', 'couches'],
     scenery_tags: ['cozy'],
-    busy_times: busyCurve({ open: 8, close: 2, peakHour: 20, peak: 95, spread: 5 }),
+    busy_times: Array(24).fill(0),
   },
   {
     id: 'illini-union',
@@ -234,5 +234,61 @@ export const seedLocations = [
     seating_types: ['tables', 'couches'],
     scenery_tags: ['views', 'natural-light', 'food-nearby'],
     busy_times: busyCurve({ open: 10, close: 22, peakHour: 19, peak: 50 }),
+  },
+  {
+    id: 'orange-room',
+    name: 'Orange Room · Main Library',
+    category: 'library',
+    description: 'First-floor Main Library space for individual and group study, with tables, power outlets, and reservable study rooms.',
+    address: '1408 W Gregory Dr, Rooms 100 & 112, Urbana',
+    lat: 40.1047044,
+    lng: -88.2290104,
+    hours: 'Hours vary by date; check the official library page',
+    noise: 4, outlets: 4, wifi: 4, seating: 3,
+    seating_types: ['tables', 'study-rooms'],
+    scenery_tags: ['natural-light'],
+    busy_times: busyCurve({ open: 8, close: 22, peakHour: 15, peak: 80 }),
+  },
+  {
+    id: 'siebel-center-design',
+    name: 'Siebel Center for Design',
+    category: 'academic',
+    description: 'Collaborative campus space with lobby tables, couches, and whiteboards. Shared areas can also host events.',
+    address: '1208 S Fourth St, Champaign',
+    lat: 40.102556,
+    lng: -88.233175,
+    hours: 'Fall/spring: daily 7am–midnight; closed on university holidays and academic breaks. Summer: 8am–6pm.',
+    noise: 3, outlets: 3, wifi: 4, seating: 3,
+    seating_types: ['tables', 'couches', 'whiteboards'],
+    scenery_tags: ['modern', 'natural-light'],
+    busy_times: busyCurve({ open: 7, close: 24, peakHour: 15, peak: 75 }),
+  },
+  {
+    id: 'music-performing-arts-library',
+    name: 'Music and Performing Arts Library',
+    category: 'library',
+    description: 'Study and research spaces in the Music Building, with study tables and rooms alongside music, theatre, and dance collections.',
+    address: '1114 W Nevada St, Room 1300 Music Building, Urbana',
+    lat: 40.106597,
+    lng: -88.222940,
+    hours: 'Hours vary by date; check the official library page',
+    noise: 2, outlets: 3, wifi: 4, seating: 3,
+    seating_types: ['tables', 'study-rooms'],
+    scenery_tags: [],
+    busy_times: busyCurve({ open: 9, close: 21, peakHour: 14, peak: 55 }),
+  },
+  {
+    id: 'ricker-library',
+    name: 'Ricker Library of Architecture and Art',
+    category: 'library',
+    description: 'Second-floor library in the historic Architecture Building, with reading tables and art and architecture collections.',
+    address: '608 E Lorado Taft Dr, Room 208 Architecture Building, Champaign',
+    lat: 40.102977,
+    lng: -88.229511,
+    hours: 'Hours vary by date; check the official library page',
+    noise: 2, outlets: 2, wifi: 4, seating: 3,
+    seating_types: ['tables'],
+    scenery_tags: ['historic'],
+    busy_times: busyCurve({ open: 9, close: 19, peakHour: 14, peak: 50 }),
   },
 ];

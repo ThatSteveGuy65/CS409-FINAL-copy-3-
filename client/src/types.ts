@@ -11,6 +11,10 @@ export interface StudySpot {
   lat: number;
   lng: number;
   hours: string;
+  archived: boolean;
+  sourceUrl?: string;
+  accessNotes?: string;
+  checkedAt?: string;
   imageUrl: string | null;
   seatingTypes: string[];
   sceneryTags: string[];

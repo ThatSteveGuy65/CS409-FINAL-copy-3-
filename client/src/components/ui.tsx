@@ -103,7 +103,7 @@ export function Meter({ attr, value }: { attr: Attribute; value: number }) {
 
 export function BusyBadge({ level }: { level: BusyLevel }) {
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${BUSY_STYLES[level]}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${BUSY_STYLES[level]}`}>
       <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {BUSY_LABELS[level]}
     </span>

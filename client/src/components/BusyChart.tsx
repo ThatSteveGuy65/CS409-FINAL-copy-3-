@@ -7,7 +7,7 @@ export function BusyChart({ values, currentHour }: { values: number[]; currentHo
   return (
     <figure>
       <figcaption className="sr-only">
-        Typical busyness by hour. Right now ({formatHour(currentHour)}) it is usually {now}% of peak.
+        Sample busyness by hour in campus time. The sample at {formatHour(currentHour)} is {now}% of peak. This is not live occupancy or confirmed opening hours.
       </figcaption>
       <div className="flex h-24 items-end gap-[3px]" aria-hidden>
         {hours.map((h) => {

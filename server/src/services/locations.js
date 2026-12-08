@@ -1,5 +1,6 @@
 // Pure functions for shaping, filtering, and sorting study locations.
 // No I/O here, so this is easy to unit-test (see test/locations.test.js).
+import { locationDetails } from '../data/locationDetails.js';
 
 const WALK_METERS_PER_MIN = 80; // ~3 mph
 
@@ -50,6 +51,8 @@ export function toApiLocation(row, stats) {
     lat: row.lat,
     lng: row.lng,
     hours: row.hours,
+    archived: false,
+    ...locationDetails[row.id],
     imageUrl: row.image_url ?? null,
     seatingTypes: row.seating_types ?? [],
     sceneryTags: row.scenery_tags ?? [],
@@ -85,6 +88,7 @@ const BUSY_MAX = { low: 35, moderate: 65 };
 export function filterAndSort(locations, f) {
   const q = f.q?.trim().toLowerCase();
   const result = locations.filter((l) => {
+    if (l.archived) return false;
     if (q) {
       const haystack = [l.name, l.description, l.address, l.category, ...l.seatingTypes, ...l.sceneryTags]
         .join(' ')

@@ -21,7 +21,7 @@
 | 2 | Browse on a map | ✅ | Leaflet + OpenStreetMap (free, no API key); pins by category; hovering a list item highlights its pin |
 | 3 | Search and filtering | ✅ | Text, type, noise, outlets, Wi-Fi, rating, seating, scenery, "not packed now", walking distance, 6 sort orders |
 | 4 | Ratings and reviews | ✅ | Overall stars + noise / outlets / Wi-Fi / seating scores + text |
-| 5 | Location details | ✅ | Hours, address + directions, condition meters, typical-busyness chart, tags |
+| 5 | Location details | ✅ | Hours, address + directions, condition meters, sample-busyness chart, tags; official source/access notes for four additions and closed UGL |
 | 6 | Review management | ✅ | Edit / delete with confirmation, on the spot page and on "My reviews" |
 
 ## Ownership by role
@@ -60,7 +60,8 @@ Adjust to the real course deadlines. **Keep a full week for the heuristic evalua
 
 ## Backlog / next steps
 
-- [ ] Verify all seed spots: coordinates, real hours, photos (`image_url`)
+- [x] Add four sourced places and archive closed UGL without deleting review history; see [source notes](location-sources.md)
+- [ ] Verify the remaining original spots: coordinates, real hours, photos (`image_url`)
 - [ ] Password reset ("Forgot password?") and a profile page to change the username
 - [ ] Spot photos on cards and the detail page
 - [ ] "Open now", based on structured hours instead of a text field

@@ -26,15 +26,15 @@ export const SORT_LABELS: Record<SortKey, string> = {
   rating: 'Highest rated',
   distance: 'Closest',
   quiet: 'Quietest',
-  'least-busy': 'Least busy now',
+  'least-busy': 'Least busy (sample)',
   name: 'Name (A–Z)',
 };
 
 export const BUSY_LABELS: Record<BusyLevel, string> = {
-  closed: 'Likely closed',
-  low: 'Not busy',
-  moderate: 'Somewhat busy',
-  high: 'Very busy',
+  closed: 'No sample',
+  low: 'Low · sample',
+  moderate: 'Moderate · sample',
+  high: 'High · sample',
 };
 
 export const BUSY_STYLES: Record<BusyLevel, string> = {
