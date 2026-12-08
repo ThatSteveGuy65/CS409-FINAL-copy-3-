@@ -43,7 +43,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
       </div>
 
       {/* Quick filters: the most common needs, one tap each */}
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Quick filters">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Quick filters">
         <Chip selected={filters.noiseMax === 2} onClick={() => setFilters({ noiseMax: filters.noiseMax === 2 ? undefined : 2 })}>
           🤫 Quiet
         </Chip>
@@ -68,7 +68,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
       )}
       {locationStatus === 'locating' && <p className="text-xs text-muted">Finding your location…</p>}
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -82,7 +82,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
           )}
           <span aria-hidden>{open ? '▴' : '▾'}</span>
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {(activeCount > 0 || filters.q) && (
             <button type="button" onClick={clearFilters} className="text-sm text-muted underline hover:text-ink">
               Clear all
