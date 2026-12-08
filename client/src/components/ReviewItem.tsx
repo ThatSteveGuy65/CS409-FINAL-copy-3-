@@ -32,20 +32,20 @@ export function ReviewItem({ review, isMine, title, onSave, onDelete }: Props) {
 
   const edited = review.updatedAt !== review.createdAt;
   return (
-    <article className={`rounded-2xl border bg-white p-4 ${isMine ? 'border-illini-orange/60' : 'border-slate-200'}`}>
+    <article className={`rounded-2xl border bg-blue-900 p-4 ${isMine ? 'border-illini-orange/60' : 'border-blue-800'}`}>
       {title}
       <header className="flex items-center justify-between gap-2">
         <div>
-          <p className="font-semibold text-slate-900">
+          <p className="font-semibold text-white">
             {review.username}
             {isMine && <span className="ml-2 rounded bg-orange-50 px-1.5 py-0.5 text-xs text-illini-orange-dark">You</span>}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-blue-200">
             {formatDate(review.createdAt)}
             {edited && ' · edited'}
           </p>
         </div>
-        <Stars value={review.rating} />
+        <Stars value={review.rating} light />
       </header>
       <div className="mt-2 flex flex-wrap gap-1.5">
         <Tag>Noise: {scaleWord('noise', review.noise)}</Tag>
@@ -53,13 +53,13 @@ export function ReviewItem({ review, isMine, title, onSave, onDelete }: Props) {
         <Tag>Wi-Fi: {scaleWord('wifi', review.wifi)}</Tag>
         <Tag>Seats: {scaleWord('seating', review.seating)}</Tag>
       </div>
-      {review.body && <p className="mt-3 text-sm whitespace-pre-line text-slate-800">{review.body}</p>}
+      {review.body && <p className="mt-3 text-sm whitespace-pre-line text-blue-50">{review.body}</p>}
 
       {isMine && onSave && onDelete && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
           {confirming ? (
             <>
-              <span className="text-sm text-slate-700">Delete this review? This can’t be undone.</span>
+              <span className="text-sm text-blue-100">Delete this review? This can’t be undone.</span>
               <button
                 type="button"
                 className={buttonStyles.danger}
@@ -85,7 +85,7 @@ export function ReviewItem({ review, isMine, title, onSave, onDelete }: Props) {
               <button type="button" className={buttonStyles.ghost} onClick={() => setEditing(true)}>
                 ✏️ Edit
               </button>
-              <button type="button" className={`${buttonStyles.ghost} text-rose-700`} onClick={() => setConfirming(true)}>
+              <button type="button" className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-rose-300 hover:bg-white/10" onClick={() => setConfirming(true)}>
                 🗑 Delete
               </button>
             </>

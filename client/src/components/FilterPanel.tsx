@@ -24,7 +24,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
   };
 
   return (
-    <section aria-label="Search and filters" className="space-y-3 border-b border-slate-200 bg-white p-4">
+    <section aria-label="Search and filters" className="space-y-3 border-b border-white/10 bg-illini-blue-light p-4 text-white">
       <div className="relative">
         <label htmlFor="spot-search" className="sr-only">
           Search study spots
@@ -38,7 +38,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
           value={filters.q}
           onChange={(e) => setFilters({ q: e.target.value })}
           placeholder="Search by name, vibe, or feature…"
-          className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-3 pl-10 text-base placeholder:text-slate-400 focus:border-illini-blue focus:outline-none sm:text-sm"
+          className="w-full rounded-xl border border-slate-300 bg-card py-2.5 pr-3 pl-10 text-base placeholder:text-slate-600 focus:border-illini-blue focus:outline-none sm:text-sm"
         />
       </div>
 
@@ -64,9 +64,9 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
         </Chip>
       </div>
       {locationStatus === 'denied' && (
-        <p className="text-xs text-rose-700">Location access is blocked. Allow it in your browser settings to sort by distance.</p>
+        <p className="text-xs text-rose-300">Location access is blocked. Allow it in your browser settings to sort by distance.</p>
       )}
-      {locationStatus === 'locating' && <p className="text-xs text-slate-500">Finding your location…</p>}
+      {locationStatus === 'locating' && <p className="text-xs text-slate-200">Finding your location…</p>}
 
       <div className="flex items-center justify-between gap-2">
         <button
@@ -74,7 +74,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="more-filters"
-          className="inline-flex items-center gap-1 rounded-lg py-1 text-sm font-semibold text-illini-blue hover:underline"
+          className="inline-flex items-center gap-1 rounded-lg py-1 text-sm font-semibold text-white hover:underline"
         >
           {open ? 'Hide filters' : 'More filters'}
           {activeCount > 0 && (
@@ -84,7 +84,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
         </button>
         <div className="flex items-center gap-2">
           {(activeCount > 0 || filters.q) && (
-            <button type="button" onClick={clearFilters} className="text-sm text-slate-600 underline hover:text-slate-900">
+            <button type="button" onClick={clearFilters} className="text-sm text-white/80 underline hover:text-white">
               Clear all
             </button>
           )}
@@ -99,7 +99,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
               if (sort === 'distance' && !hasLocation) requestLocation();
               setFilters({ sort });
             }}
-            className="rounded-lg border border-slate-300 bg-white py-1.5 pr-7 pl-2 text-sm"
+            className="rounded-lg border border-slate-300 bg-card py-1.5 pr-7 pl-2 text-sm"
           >
             {Object.entries(SORT_LABELS).map(([k, v]) => (
               <option key={k} value={k}>
@@ -144,14 +144,14 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="ratingMin" className="mb-1 block text-sm font-semibold text-slate-800">
+              <label htmlFor="ratingMin" className="mb-1 block text-sm font-semibold text-white">
                 Rating
               </label>
               <select
                 id="ratingMin"
                 value={filters.ratingMin ?? ''}
                 onChange={(e) => setFilters({ ratingMin: e.target.value ? Number(e.target.value) : undefined })}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 bg-card p-2 text-sm"
               >
                 <option value="">Any</option>
                 <option value="3">3★ and up</option>
@@ -160,7 +160,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
               </select>
             </div>
             <div>
-              <label htmlFor="maxWalkMin" className="mb-1 block text-sm font-semibold text-slate-800">
+              <label htmlFor="maxWalkMin" className="mb-1 block text-sm font-semibold text-white">
                 Walking distance
               </label>
               <select
@@ -170,7 +170,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
                   if (!hasLocation) requestLocation();
                   setFilters({ maxWalkMin: e.target.value ? Number(e.target.value) : undefined });
                 }}
-                className="w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 bg-card p-2 text-sm"
               >
                 <option value="">Any distance</option>
                 <option value="5">Within 5 min</option>
@@ -205,7 +205,7 @@ export function FilterPanel({ filters, setFilters, clearFilters, activeCount, ha
 function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div role="group" aria-label={label}>
-      <p className="mb-1.5 text-sm font-semibold text-slate-800">{label}</p>
+      <p className="mb-1.5 text-sm font-semibold text-white">{label}</p>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );
@@ -226,7 +226,7 @@ function LevelSelect({
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <label htmlFor={id} className="text-sm font-semibold text-slate-800">
+      <label htmlFor={id} className="text-sm font-semibold text-white">
         {label}
       </label>
       <select
