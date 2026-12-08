@@ -59,6 +59,17 @@ test('writing a review requires login', async () => {
   assert.equal((await call('/locations/grainger-library/reviews', { method: 'POST', body: review, token: 'mallory' })).status, 401);
 });
 
+test('schedule endpoint is public, validates queries, and respects archived locations', async () => {
+  const result = await call('/locations/cif/schedule?date=2026-12-08&time=12:00');
+  assert.equal(result.status, 200);
+  assert.equal(result.json.data.timeZone, 'America/Chicago');
+  assert.equal(result.json.data.date, '2026-12-08');
+  assert.equal((await call('/locations/cif/schedule?date=2026-02-30')).status, 400);
+  assert.equal((await call('/locations/cif/schedule?time=24:00')).status, 400);
+  assert.equal((await call('/locations/nope/schedule')).status, 404);
+  assert.equal((await call('/locations/undergrad-library/schedule')).status, 409);
+});
+
 test('archived locations retain detail/history but reject new reviews', async () => {
   const list = await call('/locations');
   assert.ok(!list.json.data.some((l) => l.id === 'undergrad-library'));

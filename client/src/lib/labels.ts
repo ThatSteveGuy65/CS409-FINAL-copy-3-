@@ -31,7 +31,7 @@ export const SORT_LABELS: Record<SortKey, string> = {
 };
 
 export const BUSY_LABELS: Record<BusyLevel, string> = {
-  closed: 'Likely closed',
+  closed: 'No sample activity',
   low: 'Not busy',
   moderate: 'Somewhat busy',
   high: 'Very busy',

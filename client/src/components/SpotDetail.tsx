@@ -8,6 +8,7 @@ import type { Review, ReviewInput, StudySpot } from '../types';
 import { BusyChart } from './BusyChart';
 import { ReviewForm } from './ReviewForm';
 import { ReviewItem } from './ReviewItem';
+import { SpotSchedule } from './SpotSchedule';
 import { BusyBadge, buttonStyles, Meter, Notice, Spinner, Stars, Tag } from './ui';
 
 interface Props {
@@ -106,12 +107,7 @@ export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
         <Notice>This location is closed. Existing reviews are kept for reference. <Link to="/spots/orange-room" className="font-semibold underline">Explore the Orange Room</Link>.</Notice>
       ) : <p className="text-ink">{spot.description}</p>}
 
-      <dl className="grid gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-sm sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold text-ink">Hours</dt>
-          <dd className="text-muted">{spot.archived ? 'Closed to the public' : spot.hours}</dd>
-          {!spot.archived && <dd className="mt-1 text-xs text-muted">Hours can change during breaks and exams. Check before visiting.</dd>}
-        </div>
+      <dl className="grid gap-3 rounded-2xl border border-line bg-surface p-4 text-sm shadow-sm">
         <div>
           <dt className="font-semibold text-ink">Address</dt>
           <dd className="text-muted">
@@ -122,6 +118,8 @@ export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
           </dd>
         </div>
       </dl>
+
+      {!spot.archived && <SpotSchedule key={spot.id} id={spot.id} />}
 
       {spot.sourceUrl && (
         <section aria-label="Plan your visit" className="space-y-2 rounded-2xl border border-line bg-surface p-4 text-sm shadow-sm">

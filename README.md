@@ -1,5 +1,7 @@
 # Illinois Spaces
 
+Building hours and classroom schedules are available on each spot's detail page. See [schedule data, refresh setup, and limitations](docs/schedules.md). The initial import includes 109 rooms across six existing buildings, with date-specific building/library hours and a campus-time date/time picker.
+
 Discover, rate, and review study spots around the UIUC campus. CS409 final project, team **rtfm**.
 
 | Layer | Tech |

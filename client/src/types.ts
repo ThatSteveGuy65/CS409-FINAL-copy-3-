@@ -2,6 +2,38 @@ export type Category = 'library' | 'academic' | 'union' | 'cafe' | 'outdoor' | '
 export type BusyLevel = 'closed' | 'low' | 'moderate' | 'high';
 export type SortKey = 'recommended' | 'rating' | 'distance' | 'quiet' | 'least-busy' | 'name';
 
+export type TimeInterval = [number, number];
+export interface SpotSchedule {
+  date: string;
+  time: string;
+  timeZone: string;
+  hours: {
+    status: 'open' | 'closed' | 'unknown' | 'outdoor';
+    intervals: TimeInterval[] | null;
+    until: number | null;
+    sourceUrl?: string;
+    note?: string;
+    updatedAt?: string;
+    week: { date: string; intervals: TimeInterval[] | null }[];
+  };
+  classrooms: {
+    status: 'ready' | 'unavailable' | 'stale' | 'outside-term';
+    updatedAt?: string;
+    sourceUrl?: string;
+    term: string | null;
+    note: string;
+    rooms: {
+      number: string;
+      status: 'unknown' | 'closed' | 'class' | 'gap';
+      until: number | null;
+      freeMinutes: number | null;
+      unresolved: boolean;
+      meetings: { title: string; start: number; end: number }[];
+      gaps: TimeInterval[];
+    }[];
+  };
+}
+
 export interface StudySpot {
   id: string;
   name: string;

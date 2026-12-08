@@ -1,0 +1,362 @@
+{
+  "academicTerms": {
+    "2026-fall": {
+      "first": "2026-08-24",
+      "last": "2026-12-09",
+      "excludedDates": [
+        "2026-09-07",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29"
+      ],
+      "sourceUrl": "https://registrar.illinois.edu/fall-2026-academic-calendar/"
+    }
+  },
+  "locations": {
+    "cif": {
+      "sourceUrl": "https://financeadmin.illinois.edu/facility-scheduling-and-resources/daily-event-summaries/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Published public building access. Individual rooms may be restricted.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-10",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Building-Schedule.pdf",
+          "week": [
+            [[720, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1260]],
+            [[540, 1260]]
+          ]
+        },
+        {
+          "first": "2026-12-11",
+          "last": "2026-12-17",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Final-Exam-Building-Schedule.pdf",
+          "week": [
+            [[720, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1320]],
+            [[510, 1320]]
+          ]
+        }
+      ]
+    },
+    "bif": {
+      "sourceUrl": "https://financeadmin.illinois.edu/facility-scheduling-and-resources/daily-event-summaries/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Published public building access. Individual rooms may be restricted.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-10",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Building-Schedule.pdf",
+          "week": [
+            [[600, 1440]],
+            [[360, 1440]],
+            [[360, 1440]],
+            [[360, 1440]],
+            [[360, 1440]],
+            [[360, 1200]],
+            [[360, 1200]]
+          ]
+        },
+        {
+          "first": "2026-12-11",
+          "last": "2026-12-17",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Final-Exam-Building-Schedule.pdf",
+          "week": [
+            [[600, 1440]],
+            [[360, 1440]],
+            [[360, 1440]],
+            [[360, 1440]],
+            [[360, 1440]],
+            [[360, 1320]],
+            [[360, 1200]]
+          ]
+        }
+      ]
+    },
+    "ece-building": {
+      "sourceUrl": "https://financeadmin.illinois.edu/facility-scheduling-and-resources/daily-event-summaries/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Published access through east Quad, ADA and southwest entrances. Other doors and rooms may be restricted.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-10",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Building-Schedule.pdf",
+          "week": [
+            [],
+            [[450, 1320]],
+            [[450, 1320]],
+            [[450, 1320]],
+            [[450, 1320]],
+            [[450, 1320]],
+            [[450, 1020]]
+          ]
+        },
+        {
+          "first": "2026-12-11",
+          "last": "2026-12-17",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Final-Exam-Building-Schedule.pdf",
+          "week": [
+            [],
+            [[450, 1320]],
+            [[450, 1320]],
+            [[450, 1320]],
+            [[450, 1320]],
+            [[450, 1320]],
+            [[450, 1020]]
+          ]
+        }
+      ]
+    },
+    "lincoln-hall": {
+      "sourceUrl": "https://financeadmin.illinois.edu/facility-scheduling-and-resources/daily-event-summaries/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Published public building access. Individual rooms may be restricted.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-10",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Building-Schedule.pdf",
+          "week": [
+            [[720, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]]
+          ]
+        },
+        {
+          "first": "2026-12-11",
+          "last": "2026-12-17",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Final-Exam-Building-Schedule.pdf",
+          "week": [
+            [[720, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]]
+          ]
+        }
+      ]
+    },
+    "siebel-center-cs": {
+      "sourceUrl": "https://financeadmin.illinois.edu/facility-scheduling-and-resources/daily-event-summaries/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Published access through east and west doors. Individual rooms may be restricted.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-10",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Building-Schedule.pdf",
+          "week": [
+            [[420, 1290]],
+            [[420, 1290]],
+            [[420, 1290]],
+            [[420, 1290]],
+            [[420, 1290]],
+            [[420, 1290]],
+            [[420, 1290]]
+          ]
+        },
+        {
+          "first": "2026-12-11",
+          "last": "2026-12-17",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Final-Exam-Building-Schedule.pdf",
+          "week": [
+            [[420, 1320]],
+            [[420, 1320]],
+            [[420, 1320]],
+            [[420, 1320]],
+            [[420, 1320]],
+            [[420, 1320]],
+            [[420, 1320]]
+          ]
+        }
+      ]
+    },
+    "siebel-center-design": {
+      "sourceUrl": "https://financeadmin.illinois.edu/facility-scheduling-and-resources/daily-event-summaries/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Published public building access. Individual rooms may be restricted.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-10",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Building-Schedule.pdf",
+          "week": [
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]]
+          ]
+        },
+        {
+          "first": "2026-12-11",
+          "last": "2026-12-17",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Final-Exam-Building-Schedule.pdf",
+          "week": [
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]],
+            [[420, 1440]]
+          ]
+        }
+      ]
+    },
+    "illini-union": {
+      "sourceUrl": "https://financeadmin.illinois.edu/facility-scheduling-and-resources/daily-event-summaries/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Published public building access. Individual rooms may be restricted.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-10",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Building-Schedule.pdf",
+          "week": [
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]]
+          ]
+        },
+        {
+          "first": "2026-12-11",
+          "last": "2026-12-17",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Final-Exam-Building-Schedule.pdf",
+          "week": [
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]]
+          ]
+        }
+      ]
+    },
+    "krannert-center": {
+      "sourceUrl": "https://financeadmin.illinois.edu/facility-scheduling-and-resources/daily-event-summaries/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Published public building access. Individual rooms may be restricted.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-10",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Building-Schedule.pdf",
+          "week": [
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]]
+          ]
+        },
+        {
+          "first": "2026-12-11",
+          "last": "2026-12-17",
+          "sourceUrl": "https://financeadmin.illinois.edu/wp-content/uploads/2026/11/Fall-2026-Final-Exam-Building-Schedule.pdf",
+          "week": [
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]],
+            [[420, 1380]]
+          ]
+        }
+      ]
+    },
+    "altgeld-math-library": {
+      "sourceUrl": "https://www.library.illinois.edu/mtx/",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "The Mathematics Library in Altgeld is closed for renovation. Collections are in Main Library and staff are at Grainger.",
+      "periods": [
+        {
+          "first": "2026-12-08",
+          "last": "2027-01-08",
+          "week": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      ]
+    },
+    "arc": {
+      "sourceUrl": "https://campusrec.illinois.edu/facilities/hours",
+      "updatedAt": "2026-12-08T18:00:00Z",
+      "note": "Check Campus Recreation for current hours, membership requirements and construction closures.",
+      "periods": [
+        {
+          "first": "2026-11-30",
+          "last": "2026-12-17",
+          "week": [
+            [[540, 1320]],
+            [[360, 1380]],
+            [[360, 1380]],
+            [[360, 1380]],
+            [[360, 1380]],
+            [[360, 1320]],
+            [[540, 1320]]
+          ]
+        },
+        {
+          "first": "2026-12-18",
+          "last": "2027-01-18",
+          "week": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      ]
+    },
+    "main-quad": {
+      "sourceUrl": "https://map.illinois.edu/",
+      "note": "Outdoor space; weather, campus events and access restrictions may affect use.",
+      "outdoor": true,
+      "periods": []
+    }
+  }
+}

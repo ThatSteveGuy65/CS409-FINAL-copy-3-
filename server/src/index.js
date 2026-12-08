@@ -3,17 +3,20 @@ import { createApp } from './app.js';
 import { seedLocations } from './data/locations.js';
 import { createMemoryRepo } from './repositories/memoryRepo.js';
 import { createSupabaseRepo } from './repositories/supabaseRepo.js';
+import { createScheduleStore } from './services/schedules.js';
 
 const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, PORT = 4000, CORS_ORIGINS = '' } = process.env;
 
 let repo;
 let verifyToken;
+let getSchedules;
 
 if (SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   repo = createSupabaseRepo(supabase);
+  getSchedules = createScheduleStore(supabase);
   verifyToken = async (token) => {
     const { data, error } = await supabase.auth.getUser(token);
     return error || !data.user ? null : { id: data.user.id, email: data.user.email };
@@ -30,6 +33,7 @@ if (SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
 const app = createApp({
   repo,
   verifyToken,
+  getSchedules,
   corsOrigins: CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean),
 });
 

@@ -1,4 +1,4 @@
-import type { Filters, Review, ReviewInput, StudySpot } from '../types';
+import type { Filters, Review, ReviewInput, StudySpot, SpotSchedule } from '../types';
 import { supabase } from './supabase';
 
 const API = (import.meta.env.VITE_API_URL as string | undefined) ?? '';
@@ -54,6 +54,12 @@ function toQuery(filters: Partial<Filters>, origin?: Origin | null) {
 }
 
 export const api = {
+  getSchedule: (id: string, date?: string, time?: string, signal?: AbortSignal) => {
+    const query = new URLSearchParams();
+    if (date) query.set('date', date);
+    if (time) query.set('time', time);
+    return request<{ data: SpotSchedule }>(`/locations/${encodeURIComponent(id)}/schedule?${query}`, { signal }).then((r) => r.data);
+  },
   listSpots: (filters: Filters, origin?: Origin | null) =>
     request<{ data: StudySpot[]; meta: { count: number; total: number } }>(`/locations?${toQuery(filters, origin)}`),
   getSpot: (id: string, origin?: Origin | null) =>

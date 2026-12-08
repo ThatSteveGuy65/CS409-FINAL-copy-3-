@@ -1,0 +1,40 @@
+name: Refresh university schedules
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: university-schedule-import
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          test -n "$SUPABASE_URL" || { echo 'Add the SUPABASE_URL repository secret'; exit 1; }
+          test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo 'Add the server-only SUPABASE_SERVICE_ROLE_KEY repository secret'; exit 1; }
+      - run: npm ci
+      - run: npm test
+      - run: python3 -m unittest discover -s server/test -p '*_test.py'
+      - name: Import all subjects and official library hours
+        run: python3 server/scripts/import-schedules.py
+      - name: Publish complete snapshot
+        run: npm run schedules:publish -w server
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
