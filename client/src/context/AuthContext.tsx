@@ -12,6 +12,10 @@ interface AuthState {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, username: string, password: string) => Promise<{ needsConfirmation: boolean }>;
   signOut: () => Promise<void>;
+  /** Email a password-reset link that opens /reset-password. */
+  sendPasswordReset: (email: string) => Promise<void>;
+  /** Set a new password for the signed-in (or just-recovered) user. */
+  updatePassword: (password: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -20,6 +24,8 @@ function friendly(message: string) {
   if (/invalid login credentials/i.test(message)) return 'That email and password don’t match. Try again.';
   if (/email not confirmed/i.test(message)) return 'Please confirm your email first — check your inbox.';
   if (/already registered/i.test(message)) return 'An account with that email already exists. Try logging in.';
+  if (/same.*password|different from the old/i.test(message)) return 'Choose a password you haven’t used before.';
+  if (/rate limit|security purposes/i.test(message)) return 'Too many requests. Wait a minute and try again.';
   if (/profiles_username_key|duplicate key/i.test(message)) return 'That username is taken. Pick another.';
   return message;
 }
@@ -60,6 +66,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       async signOut() {
         await need().auth.signOut();
+      },
+      async sendPasswordReset(email) {
+        const { error } = await need().auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw new Error(friendly(error.message));
+      },
+      async updatePassword(password) {
+        const { error } = await need().auth.updateUser({ password });
+        if (error) throw new Error(friendly(error.message));
       },
     };
   }, [session, ready]);

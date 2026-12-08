@@ -4,7 +4,7 @@ import { buttonStyles, Notice } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
-const inputCls =
+export const inputCls =
   'w-full rounded-xl border border-line bg-surface p-3 text-base focus:border-link focus:outline-none aria-[invalid=true]:border-rose-500 sm:text-sm';
 
 export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
@@ -105,9 +105,16 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               </div>
             )}
             <div>
-              <label htmlFor="password" className="mb-1 block text-sm font-semibold text-ink">
-                Password
-              </label>
+              <div className="mb-1 flex items-baseline justify-between">
+                <label htmlFor="password" className="block text-sm font-semibold text-ink">
+                  Password
+                </label>
+                {!isSignup && (
+                  <Link to="/forgot-password" state={{ email }} className="text-xs font-semibold text-link underline">
+                    Forgot password?
+                  </Link>
+                )}
+              </div>
               <div className="relative">
                 <input
                   id="password"
