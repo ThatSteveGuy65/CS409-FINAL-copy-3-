@@ -45,6 +45,14 @@ With no Supabase keys, the API serves 17 active study spots from memory (plus an
 
 ## Scripts (from the repo root)
 
+### Render hosting
+
+`render.yaml` configures one free Node service for the frontend and API. Use the repository root, build with `npm ci --include=dev && npm run build`, and start with `npm start`. Set `NODE_VERSION=22`, `NODE_ENV=production`, and `SERVE_CLIENT=true`; configure `/api/health` as the health check.
+
+Add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` as backend environment variables, plus `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for the frontend build. Leave `VITE_API_URL` unset for this single-origin deployment. The service-role key must never use a `VITE_` prefix. Set Supabase Auth's Site URL to the deployed address and allow its `/reset-password` redirect. Free Render instances sleep when idle, so the first visit can take longer.
+
+### Commands
+
 | Command | What it does |
 |---|---|
 | `npm run dev` | API + web app with hot reload |
