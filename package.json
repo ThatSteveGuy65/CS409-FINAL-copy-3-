@@ -1,0 +1,19 @@
+{
+  "name": "illinois-spaces",
+  "private": true,
+  "description": "Illinois Spaces — discover, rate, and review study spots at UIUC (CS409 final project, team rtfm).",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "test": "npm test -w server",
+    "lint": "npm run lint -w client",
+    "seed": "npm run seed -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

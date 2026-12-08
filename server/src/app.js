@@ -1,0 +1,28 @@
+import cors from 'cors';
+import express from 'express';
+import { errorHandler, notFound } from './middleware/errors.js';
+import { locationsRouter } from './routes/locations.js';
+import { meRouter } from './routes/me.js';
+import { reviewsRouter } from './routes/reviews.js';
+
+/**
+ * Builds the Express app. Dependencies are injected so tests can pass an
+ * in-memory repo and a fake token verifier.
+ */
+export function createApp({ repo, verifyToken, corsOrigins = [] }) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(cors({ origin: corsOrigins.length ? corsOrigins : true }));
+  app.use(express.json({ limit: '50kb' }));
+
+  app.get('/api/health', (_req, res) => res.json({ ok: true, store: repo.kind }));
+
+  const deps = { repo, verifyToken };
+  app.use('/api/locations', locationsRouter(deps));
+  app.use('/api/reviews', reviewsRouter(deps));
+  app.use('/api/me', meRouter(deps));
+
+  app.use('/api', notFound);
+  app.use(errorHandler);
+  return app;
+}
