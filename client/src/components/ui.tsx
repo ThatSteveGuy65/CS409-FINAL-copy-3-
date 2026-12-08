@@ -24,7 +24,7 @@ export function StarInput({ value, onChange, label }: { value: number; onChange:
       <legend className="mb-1 text-sm font-semibold text-slate-800">{label}</legend>
       <div className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => (
-          <label key={n} className="cursor-pointer">
+          <label key={n} className="relative cursor-pointer">
             <input
               type="radio"
               name={name}
@@ -61,7 +61,7 @@ export function ScaleInput({ attr, value, onChange }: { attr: Attribute; value: 
       <legend className="mb-1 text-sm font-semibold text-slate-800">{label}</legend>
       <div className="grid grid-cols-5 gap-1">
         {words.map((w, i) => (
-          <label key={w} className="cursor-pointer">
+          <label key={w} className="relative cursor-pointer">
             <input
               type="radio"
               name={name}
