@@ -17,9 +17,11 @@ interface Props {
   onBack: () => void;
   /** Called after a review changes so the list/map can refresh averages. */
   onChanged: () => void;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 }
 
-export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
+export function SpotDetail({ id, origin, onBack, onChanged, isFavorite, onToggleFavorite }: Props) {
   const { user, enabled } = useAuth();
   const toast = useToast();
   const location = useLocation();
@@ -92,7 +94,22 @@ export function SpotDetail({ id, origin, onBack, onChanged }: Props) {
           <span aria-hidden>{CATEGORY_EMOJI[spot.category]} </span>
           {CATEGORY_LABELS[spot.category]}
         </p>
-        <h2 className="text-2xl font-bold text-ink">{spot.name}</h2>
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="min-w-0 text-2xl font-bold text-ink">{spot.name}</h2>
+          {(!spot.archived || isFavorite) && <button
+            type="button"
+            onClick={onToggleFavorite}
+            aria-pressed={isFavorite}
+            aria-label={`${isFavorite ? 'Remove' : 'Save'} ${spot.name} ${isFavorite ? 'from' : 'to'} favorites`}
+            title={isFavorite ? 'Remove from favorites' : 'Save to favorites'}
+            className={`flex min-h-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-3 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link ${isFavorite ? 'border-link bg-selected text-selected-ink' : 'border-line bg-surface text-link hover:border-link hover:bg-subtle'}`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill={isFavorite ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+              <path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.08 6.27L12 17.34l-5.63 2.96 1.08-6.27L2.9 9.6l6.3-.9L12 3Z" />
+            </svg>
+            {isFavorite ? 'Saved' : 'Save'}
+          </button>}
+        </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <Stars value={spot.rating} size="lg" />
           <span className="text-sm text-muted">

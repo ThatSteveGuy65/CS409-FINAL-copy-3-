@@ -65,6 +65,7 @@ This preserves location IDs, reviews, and profiles. Do not delete the old UGL ro
 
 ## How it works
 
+- **Favorites.** Open a spot and press the star beside its name to save or remove it. Saved spots appear above the other locations and follow the current search, filters, and sort. Favorites persist in this browser without signing in; they do not sync between devices or accounts.
 - **Appearance.** The header's sun/moon switch changes between light and dark themes, including the map. It starts with the device preference and remembers an explicit choice in this browser. Theme changes preserve filters and unfinished review inputs.
 - **Auth.** The browser signs in with Supabase Auth and sends the access token as `Authorization: Bearer …`. The API verifies it (`supabase.auth.getUser`) before any write and checks that the user owns the review before an edit or delete.
 - **Ratings.** Each spot starts with estimated scores (noise, outlets, Wi-Fi, seat availability). Once it has reviews, the community averages replace the estimates (the `location_stats` view).

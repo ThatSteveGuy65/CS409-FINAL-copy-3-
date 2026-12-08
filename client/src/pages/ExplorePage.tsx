@@ -5,6 +5,7 @@ import { MapView } from '../components/MapView';
 import { SpotDetail } from '../components/SpotDetail';
 import { SpotList } from '../components/SpotList';
 import { useFilters } from '../hooks/useFilters';
+import { useFavorites } from '../hooks/useFavorites';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { useSpots } from '../hooks/useSpots';
 
@@ -17,6 +18,7 @@ export function ExplorePage() {
   const navigate = useNavigate();
   const { search } = useLocation();
   const { filters, setFilters, clearFilters, activeCount } = useFilters();
+  const { favoriteIds, toggleFavorite } = useFavorites();
   const geo = useGeolocation();
   const [refreshKey, setRefreshKey] = useState(0);
   const { spots, total, loading, error } = useSpots(filters, geo.origin, refreshKey);
@@ -49,7 +51,14 @@ export function ExplorePage() {
         }`}
       >
         {selectedId ? (
-          <SpotDetail id={selectedId} origin={geo.origin} onBack={back} onChanged={() => setRefreshKey((k) => k + 1)} />
+          <SpotDetail
+            id={selectedId}
+            origin={geo.origin}
+            onBack={back}
+            onChanged={() => setRefreshKey((k) => k + 1)}
+            isFavorite={favoriteIds.has(selectedId)}
+            onToggleFavorite={() => toggleFavorite(selectedId)}
+          />
         ) : (
           <>
             <h1 className="sr-only">Find a study spot</h1>
@@ -64,6 +73,7 @@ export function ExplorePage() {
             />
             <SpotList
               spots={spots}
+              favoriteIds={favoriteIds}
               total={total}
               loading={loading}
               error={error}
