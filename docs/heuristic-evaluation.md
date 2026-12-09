@@ -1,6 +1,6 @@
 # Heuristic evaluation: Illinois Spaces
 
-The course requires a heuristic evaluation **with at least one revision**. This document records assistant-assisted inspection and regression checks on December 8, 2026, including Honne's reported review-form glitch. **Independent teammate/classmate evaluations have not yet been collected.** The following is the proposed process for that human evaluation, not a claim that it has happened:
+The course requires a heuristic evaluation **with at least one revision**. This document records development inspection and regression checks on December 8, 2026, including Honne's reported review-form glitch. **Independent teammate/classmate evaluations have not yet been collected.** The following is the proposed process for that human evaluation, not a claim that it has happened:
 
 1. **Round 1.** 3–5 evaluators (teammates who did not build that screen, and ideally classmates) each go through the tasks below alone and log every issue against Nielsen's 10 heuristics.
 2. **Merge.** Combine the logs, remove duplicates, and agree on a severity for each issue.
@@ -45,12 +45,12 @@ Do each task on a **phone-sized screen** and on a **desktop**.
 
 ## Round 1 findings
 
-| ID | Screen / task | Heuristic | Issue | Severity | Evaluator(s) | Proposed fix |
+| ID | Screen / task | Heuristic | Issue | Severity | Evidence source | Proposed fix |
 |---|---|---|---|---|---|---|
-| R1-01 | Write review | H3, H7 | Selecting stars/condition radios scrolled the explorer out of position, leaving blank/cut-off content. Reproduced before the fix. | 3 | Honne reported; Codex reproduced | Position hidden radio inputs relative to their visible labels. |
-| R1-02 | Browse / choose a place | H2, H5 | UGL appeared as an available library despite its official 2022 closure. | 3 | Codex source inspection | Archive from discovery; keep its ID/history and show closure information. |
-| R1-03 | Interpret busyness | H1, H10 | “Not busy,” “Likely closed,” and “Not packed now” could imply live or confirmed information even though the values are synthetic. | 2 | Codex UI/code inspection | Label badges/filter/sort as sample data; stop presenting zero samples as confirmed closure. |
-| R1-04 | Compare cards | H6 | Long location names were truncated; new busyness badges wrapped awkwardly in narrow cards. | 1 | Codex browser inspection at 390px | Allow names to wrap and keep badges together. |
+| R1-01 | Write review | H3, H7 | Selecting stars/condition radios scrolled the explorer out of position, leaving blank/cut-off content. Reproduced before the fix. | 3 | Honne's report and development reproduction | Position hidden radio inputs relative to their visible labels. |
+| R1-02 | Browse / choose a place | H2, H5 | UGL appeared as an available library despite its official 2022 closure. | 3 | Source inspection | Archive from discovery; keep its ID/history and show closure information. |
+| R1-03 | Interpret busyness | H1, H10 | “Not busy,” “Likely closed,” and “Not packed now” could imply live or confirmed information even though the values are synthetic. | 2 | UI/code inspection | Label badges/filter/sort as sample data; stop presenting zero samples as confirmed closure. |
+| R1-04 | Compare cards | H6 | Long location names were truncated; new busyness badges wrapped awkwardly in narrow cards. | 1 | Browser inspection at 390px | Allow names to wrap and keep badges together. |
 
 ## Revisions made
 
@@ -81,7 +81,7 @@ Do each task on a **phone-sized screen** and on a **desktop**.
 
 ## Summary for the final report
 
-- Evaluators and dates: Honne's reported issue plus Codex-assisted inspection, December 8, 2026. Add actual independent evaluators when they complete the tasks.
+- Evidence and dates: Honne's reported issue plus development inspection, December 8, 2026. Add actual independent evaluators when they complete the tasks.
 - Issues: two severity-3, one severity-2, one severity-1 finding.
 - Revisions: four implemented and checked as described above. Shared catalog update applied with Honne's approval on December 8, 2026: 18 stored locations, including 17 active places and the archived UGL record. All 4 existing reviews and 3 profiles were verified unchanged.
 - Biggest change: rating controls no longer shift the page during selection, restoring the central contribution flow. Archiving UGL also prevents recommending a library that is no longer available.
